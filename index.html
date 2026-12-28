@@ -5,6 +5,17 @@
 <!-- Vista previa del enlace en Discord, WhatsApp, X, etc. -->
 <meta name="description" content="El Universo de Versalles es una comunidad de roleplay geopolítico y worldbuilding. Crea un país original y decide su futuro.">
 <meta name="theme-color" content="#0028be">
+<link rel="canonical" href="https://universodeversalles.org/">
+<script>
+// en la web, la dirección siempre se ve como /pagina-principal y los enlaces van sin .html
+const EN_WEB = /(^|\.)(universodeversalles\.org|github\.io)$/.test(location.hostname);
+if (EN_WEB) try {
+  history.replaceState(history.state, '', location.pathname.replace(/[^/]*$/, 'pagina-principal') + location.search + location.hash);
+  // al recargar o volver atrás se pasa por pagina-principal.html: se recupera la altura en la que estabas
+  const y = +sessionStorage.alturaPrincipal; if (sessionStorage.recuperar && !location.hash && y) addEventListener('DOMContentLoaded', () => scrollTo({ top: y, behavior: 'instant' }));
+  sessionStorage.removeItem('recuperar'); addEventListener('pagehide', () => { try { sessionStorage.alturaPrincipal = Math.round(scrollY); } catch (e) {} });
+} catch (e) {}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Universo de Versalles">
 <meta property="og:title" content="Página principal - Universo de Versalles">
@@ -299,7 +310,7 @@ footer .logos{display:flex;align-items:center;gap:26px}
 <script>
 /* Enlaces de los botones "Ir a...": pega aquí la dirección de cada uno. Mientras esté vacío, el botón avisa "Próximamente". */
 const ENLACES = {
-  planetario: 'centro-planetario.html',
+  planetario: EN_WEB ? 'centro-planetario' : 'centro-planetario.html',
   cartografico: '',
   deportivo: '',
   bot: ''
