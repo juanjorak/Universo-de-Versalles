@@ -5,6 +5,6 @@
    La clave secreta (sb_secret_ o service_role) nunca va en este archivo. */
 
 window.NUBE = {
-  url: '',    // Project URL, por ejemplo https://abcdefgh.supabase.co
-  clave: ''   // Publishable key, por ejemplo sb_publishable_...
+  url: 'https://pfxmwavxnvgognqkrnhy.supabase.co',    // Project URL, por ejemplo https://abcdefgh.supabase.co
+  clave: 'sb_publishable_8ZVt8lK9aSA95I8-xrfFug_eOM6LJ5V'   // Publishable key, por ejemplo sb_publishable_...
 };
